@@ -4,14 +4,20 @@
 2.运维技能：熟悉Linux系统，会写shell脚本
 3. 熟悉利用报表工具( 例如: JasperReport , Jexcel , BI  ) 开发报表
 笔试部分
+
+***
+
 一.数据库SQL语言基础题(50分)
 1.选出3种正确Oracle数据类型(5分)
 A.VARCHAR2  B. NUMBER  C.DATE  D.NVARCHAR  E.DECIMAL
 
-请作答：**ABDE**
+
+请作答：ABDE
+
 
 2.以下学生信息表，表名(t_student) , 现在要求显示每个学生学号(id)、名字(name) 信息 , 
   请写出SQL (5分)
+
 
 
 请作答：
@@ -19,8 +25,10 @@ A.VARCHAR2  B. NUMBER  C.DATE  D.NVARCHAR  E.DECIMAL
 **From t_student;**
 
 
+
 3.以下学生信息表，表名(t_student)  , 现在要求去重复显示一个名字(name) 信息, 
 请写出SQL (5分)
+
 
 请作答：
 **第一种**
@@ -32,24 +40,30 @@ A.VARCHAR2  B. NUMBER  C.DATE  D.NVARCHAR  E.DECIMAL
 **Group by;**
 
 
+
 4. 以下学生信息表，表名(t_student) , 现在要求显示学生Thomas的学生学号(id)、名字(name)  信息 , 请提供SQL  (5分)
+
 
 请作答：
 **Select id,name**
 **From t_student**
 **Where name=”Thomas”;**
 
+
 5. 以下两张学生信息表 , 现在要求合并显示两张表的学生学号(id)、名字(name) 信息 , 
   请写出SQL  (10分)
+
 
 表名 t_student_1
 
 表名 t_student_2
 
+
 请作答：
 **Select id,name from t_student_1**
 **Union all**
 **Select id,name from t_student_2;**
+
 
 
 6. 以下两张学生信息表 , 现在要求把表名 t_student_1信息保存到表名 t_student_2 ,
@@ -58,6 +72,7 @@ A.VARCHAR2  B. NUMBER  C.DATE  D.NVARCHAR  E.DECIMAL
 表名 t_student_1
 
 表名 t_student_2
+
 
 请作答：
 **insert into table t_student_2 **
@@ -69,14 +84,21 @@ A.VARCHAR2  B. NUMBER  C.DATE  D.NVARCHAR  E.DECIMAL
 表名 t_student
 表名 t_score
 
+
 请作答：
-**Select**
-**T1.id,t1.name,t2.sum_score**
-**from**
-**(Select id,name from t_score)t1**
-**Left jion**
-**(Select student_id,sum(score) as sum_score from t_score group by student_id)t2**
-**On t1.id=t2.id;**
+Select
+
+T1.id,t1.name,t2.sum_score
+
+from
+
+(Select id,name from t_score)t1
+
+Left jion
+
+(Select student_id,sum(score) as sum_score from t_score group by student_id)t2
+
+On t1.id=t2.id;
 
 二.SQL数据分析题(50分)
 以下存储过程 (Procedure)  PACK_WRK_TXN_TUITION 是统计城市大学交学费交易记录信息 , 取数是通过 JNL(交易表)  , CUR(汇率表)  ,  TEL(柜员信息) 表关联取数 , 
@@ -85,30 +107,39 @@ A.VARCHAR2  B. NUMBER  C.DATE  D.NVARCHAR  E.DECIMAL
 
 (补充1)  10分  :  
 用SQ实现: 显示 JNL表 的 CRAMOUNT(入账金额) ,  金额显示两位小数
- ** Round(JNL.CRAMOUNT,2)**
+
+ Round(JNL.CRAMOUNT,2)
+
 
 (补充2)  10分  :
 用SQ实现:
 当 JNL表 的 CMEDID(账户)字段是值 '01190000001'  显示  'HKD'
 当 JNL表 的 CMEDID(账户)字段是值 '01190000002'  显示  'MOP'
 
-**CASE WHEN JNL.CMEDID='01190000001'  THEN  'HKD'**
-**WHEN JNL.CMEDID='01190000002'  THEN  'MOP'**
-**END **
+
+CASE WHEN JNL.CMEDID='01190000001'  THEN  'HKD'
+
+WHEN JNL.CMEDID='01190000002'  THEN  'MOP'
+
+END 
 
 
 (补充3 )  10分  :
 用SQ实现: JNL表 关联 TEL(柜员信息) 表 , 只取TELLERNO(柜员) 是 156
-**INNER JION**
+
+INNER JION
+
 
 (补充4)  10分  :
 用SQ实现: 同时判断只取 JNL表的CMEDID(账户) 是 '01190000001' 或 '01190000002' 值数据
-**AND JNL.CMEDID IN('01190000001','01190000002')**
+
+AND JNL.CMEDID IN('01190000001','01190000002')
 
 (补充5)  10分  : 
 用SQ实现: 
 同时判断只取 JNL表的cramount(贷款金额) 大余0 或 JNL表的 dramount(借方金额) 大余 0 的交易数据
-**AND (JNL.CRAMOUNT>0 OR JNL.DRAMOUNT>0)**
+
+AND (JNL.CRAMOUNT>0 OR JNL.DRAMOUNT>0)
 
 
 create or replace
