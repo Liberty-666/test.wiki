@@ -12,7 +12,8 @@
 A.VARCHAR2  B. NUMBER  C.DATE  D.NVARCHAR  E.DECIMAL
 
 
-请作答：ABDE
+请作答：
+ABDE
 
 
 2.以下学生信息表，表名(t_student) , 现在要求显示每个学生学号(id)、名字(name) 信息 , 
@@ -21,8 +22,10 @@ A.VARCHAR2  B. NUMBER  C.DATE  D.NVARCHAR  E.DECIMAL
 
 
 请作答：
-**Select id,name**
-**From t_student;**
+
+Select id,name
+
+From t_student;
 
 
 
@@ -31,13 +34,17 @@ A.VARCHAR2  B. NUMBER  C.DATE  D.NVARCHAR  E.DECIMAL
 
 
 请作答：
-**第一种**
-**Select distinct name**
-**From t_student;**
-**第二种**
-**Select name**
-**From t_student**
-**Group by;**
+
+第一种
+
+Select distinct name
+From t_student;
+第二种
+
+Select name
+
+From t_student
+Group by;
 
 
 
@@ -45,9 +52,11 @@ A.VARCHAR2  B. NUMBER  C.DATE  D.NVARCHAR  E.DECIMAL
 
 
 请作答：
-**Select id,name**
-**From t_student**
-**Where name=”Thomas”;**
+Select id,name
+
+From t_student
+
+Where name=”Thomas”;
 
 
 5. 以下两张学生信息表 , 现在要求合并显示两张表的学生学号(id)、名字(name) 信息 , 
@@ -60,9 +69,12 @@ A.VARCHAR2  B. NUMBER  C.DATE  D.NVARCHAR  E.DECIMAL
 
 
 请作答：
-**Select id,name from t_student_1**
-**Union all**
-**Select id,name from t_student_2;**
+Select id,name from t_student_1
+
+Union all
+
+Select id,name from t_student_2;
+
 
 
 
@@ -75,9 +87,11 @@ A.VARCHAR2  B. NUMBER  C.DATE  D.NVARCHAR  E.DECIMAL
 
 
 请作答：
-**insert into table t_student_2 **
-**Select id,name**
-**From t_student_1;**
+insert into table t_student_2 
+
+Select id,name
+
+From t_student_1;
 
 7. 请根据以下内容写出SQL(10分)
 有以下学生表和成绩表，现在要求显示每个学生的学号、名字、总分。
