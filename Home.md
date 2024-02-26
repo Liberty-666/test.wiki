@@ -82,9 +82,11 @@ A.VARCHAR2  B. NUMBER  C.DATE  D.NVARCHAR  E.DECIMAL
 以下存储过程 (Procedure)  PACK_WRK_TXN_TUITION 是统计城市大学交学费交易记录信息 , 取数是通过 JNL(交易表)  , CUR(汇率表)  ,  TEL(柜员信息) 表关联取数 , 
 请填写补充 (补充1) , (补充2) , (补充3 ),(补充4),(补充5)  SQL 代码
 
+
 (补充1)  10分  :  
 用SQ实现: 显示 JNL表 的 CRAMOUNT(入账金额) ,  金额显示两位小数
  ** Round(JNL.CRAMOUNT,2)**
+
 (补充2)  10分  :
 用SQ实现:
 当 JNL表 的 CMEDID(账户)字段是值 '01190000001'  显示  'HKD'
@@ -94,16 +96,20 @@ A.VARCHAR2  B. NUMBER  C.DATE  D.NVARCHAR  E.DECIMAL
 **WHEN JNL.CMEDID='01190000002'  THEN  'MOP'**
 **END **
 
+
 (补充3 )  10分  :
 用SQ实现: JNL表 关联 TEL(柜员信息) 表 , 只取TELLERNO(柜员) 是 156
 **INNER JION**
+
 (补充4)  10分  :
 用SQ实现: 同时判断只取 JNL表的CMEDID(账户) 是 '01190000001' 或 '01190000002' 值数据
 **AND JNL.CMEDID IN('01190000001','01190000002')**
+
 (补充5)  10分  : 
 用SQ实现: 
 同时判断只取 JNL表的cramount(贷款金额) 大余0 或 JNL表的 dramount(借方金额) 大余 0 的交易数据
 **AND (JNL.CRAMOUNT>0 OR JNL.DRAMOUNT>0)**
+
 
 create or replace
 package body  PACK_WRK_TXN_TUITION  is
